@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-06-08T10:28:34.58354Z",
+  "printing_press_version": "4.24.0",
+  "api_name": "hospitable",
+  "display_name": "Hospitable",
+  "cli_name": "hospitable-pp-cli",
+  "creator": {
+    "handle": "PiersThackray",
+    "name": "DigiGrowthAgency"
+  },
+  "owner": "piersthackray",
+  "printer": "PiersThackray",
+  "printer_name": "DigiGrowthAgency",
+  "spec_path": "hospitable-openapi.yaml",
+  "spec_format": "openapi3",
+  "spec_checksum": "sha256:4223acabb9daef102d168cefc969006fbdea7f167731f9479162b397418d9a38",
+  "run_id": "20260608-112307",
+  "description": "Every Hospitable feature, plus a local SQLite of every reservation, message, and calendar day no other Hospitable tool has.",
+  "mcp_binary": "hospitable-pp-mcp",
+  "mcp_tool_count": 12,
+  "mcp_ready": "full",
+  "api_version": "2.0",
+  "auth_type": "bearer_token",
+  "auth_env_vars": [
+    "HOSPITABLE_BEARER_AUTHORIZATION"
+  ],
+  "novel_features": [
+    {
+      "name": "Cross-property revenue rollup",
+      "command": "revenue rollup",
+      "description": "See monthly revenue across every property in one table without per-listing export and spreadsheet stitching."
+    },
+    {
+      "name": "Message full-text search",
+      "command": "messages search",
+      "description": "Search every guest message across every reservation in one query — find complaints, refund requests, or topic threads instantly."
+    },
+    {
+      "name": "Gap-night finder",
+      "command": "calendar gaps",
+      "description": "Find unbooked nights sandwiched between reservations — the discount-or-lose-it gaps every short-term rental ops team chases."
+    },
+    {
+      "name": "Rate drift detector",
+      "command": "calendar drift",
+      "description": "Show how nightly rates have changed over a window for a property — catches accidental edits and dynamic pricing surprises."
+    },
+    {
+      "name": "Channel performance comparison",
+      "command": "channels compare",
+      "description": "Compare Airbnb vs Vrbo vs Booking.com vs Direct on bookings, revenue, and ADR — across all listings in one view."
+    },
+    {
+      "name": "Stale unanswered guest message alert",
+      "command": "messages stale",
+      "description": "Surface every reservation where the last guest message went unanswered for more than N hours — across all properties."
+    },
+    {
+      "name": "Review response coverage",
+      "command": "reviews coverage",
+      "description": "Show every review that hasn't been responded to, by property and date — the back-office task always behind schedule."
+    },
+    {
+      "name": "Reservation funnel",
+      "command": "reservations funnel",
+      "description": "Bucket bookings, check-ins, and cancellations by day/week/month to see lead-time and cancellation trends."
+    }
+  ]
+}

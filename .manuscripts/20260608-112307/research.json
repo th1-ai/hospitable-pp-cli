@@ -1,0 +1,301 @@
+{
+  "api_name": "hospitable",
+  "novelty_score": 8,
+  "alternatives": [
+    {
+      "name": "hospitable-mcp-official",
+      "url": "https://mcp.hospitable.com/mcp",
+      "language": "Remote",
+      "install_method": "",
+      "stars": 0,
+      "last_updated": "",
+      "command_count": 8,
+      "has_json_output": false,
+      "has_auth_support": false
+    },
+    {
+      "name": "keithah/hospitable-python",
+      "url": "https://github.com/keithah/hospitable-python",
+      "language": "Python",
+      "install_method": "",
+      "stars": 2,
+      "last_updated": "",
+      "command_count": 17,
+      "has_json_output": false,
+      "has_auth_support": false
+    },
+    {
+      "name": "keithah/hospitable-go",
+      "url": "https://github.com/keithah/hospitable-go",
+      "language": "Go",
+      "install_method": "",
+      "stars": 1,
+      "last_updated": "",
+      "command_count": 10,
+      "has_json_output": false,
+      "has_auth_support": false
+    },
+    {
+      "name": "kacao/hospitable",
+      "url": "https://github.com/kacao/hospitable",
+      "language": "TypeScript",
+      "install_method": "",
+      "stars": 0,
+      "last_updated": "",
+      "command_count": 8,
+      "has_json_output": false,
+      "has_auth_support": false
+    },
+    {
+      "name": "FBRMike/hospitable-mcp",
+      "url": "https://github.com/FBRMike/hospitable-mcp",
+      "language": "Python",
+      "install_method": "",
+      "stars": 0,
+      "last_updated": "",
+      "command_count": 6,
+      "has_json_output": false,
+      "has_auth_support": false
+    },
+    {
+      "name": "dmbr0/ex_hospitable",
+      "url": "https://github.com/dmbr0/ex_hospitable",
+      "language": "Elixir",
+      "install_method": "",
+      "stars": 1,
+      "last_updated": "",
+      "command_count": 6,
+      "has_json_output": false,
+      "has_auth_support": false
+    }
+  ],
+  "gaps": [],
+  "patterns": [],
+  "recommendation": "proceed",
+  "researched_at": "2026-06-08T11:25:00Z",
+  "novel_features": [
+    {
+      "name": "Cross-property revenue rollup",
+      "command": "revenue rollup",
+      "description": "See monthly revenue across every property in one table without per-listing export and spreadsheet stitching.",
+      "rationale": "Requires local join of reservations + financials across all properties with currency normalization; the API paginates per-listing only.",
+      "example": "hospitable-pp-cli revenue rollup --by month --year 2026 --agent",
+      "why_it_matters": "Ops needs cross-listing revenue answers Hospitable's UI doesn't surface; agents reach for this instead of writing custom sync scripts.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Message full-text search",
+      "command": "messages search",
+      "description": "Search every guest message across every reservation in one query — find complaints, refund requests, or topic threads instantly.",
+      "rationale": "The API only allows per-reservation message reads; local SQLite FTS enables global search the UI cannot.",
+      "example": "hospitable-pp-cli messages search 'broken AC' --since 2026-01-01 --agent",
+      "why_it_matters": "When an ops manager needs to find every conversation about a topic across a year of bookings, this is the only way without exporting to spreadsheets.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Gap-night finder",
+      "command": "calendar gaps",
+      "description": "Find unbooked nights sandwiched between reservations — the discount-or-lose-it gaps every short-term rental ops team chases.",
+      "rationale": "Requires local calendar + reservation join with date-arithmetic the API doesn't expose.",
+      "example": "hospitable-pp-cli calendar gaps --property \u003cuuid\u003e --min-nights 2 --max-nights 5 --agent",
+      "why_it_matters": "Direct revenue lever — agents can act on gaps with promo rules.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Rate drift detector",
+      "command": "calendar drift",
+      "description": "Show how nightly rates have changed over a window for a property — catches accidental edits and dynamic pricing surprises.",
+      "rationale": "Requires historical calendar snapshots in the local store; the API only returns current state.",
+      "example": "hospitable-pp-cli calendar drift --property \u003cuuid\u003e --window 30d --agent",
+      "why_it_matters": "Confirms whether a price-management script (PriceLabs, Beyond, Wheelhouse) behaved as expected.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Channel performance comparison",
+      "command": "channels compare",
+      "description": "Compare Airbnb vs Vrbo vs Booking.com vs Direct on bookings, revenue, and ADR — across all listings in one view.",
+      "rationale": "Aggregates reservations by channel across every property; no single Hospitable endpoint produces this.",
+      "example": "hospitable-pp-cli channels compare --year 2026 --agent",
+      "why_it_matters": "Channel mix is a top business question for STR operators; agents can produce the answer directly.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Stale unanswered guest message alert",
+      "command": "messages stale",
+      "description": "Surface every reservation where the last guest message went unanswered for more than N hours — across all properties.",
+      "rationale": "Requires cross-reservation scan with lastInbound timestamp; the API has no such filter.",
+      "example": "hospitable-pp-cli messages stale --hours 6 --agent",
+      "why_it_matters": "Guest-comms SLA enforcement; agents can route stale threads to on-call.",
+      "group": "Agent-native plumbing"
+    },
+    {
+      "name": "Review response coverage",
+      "command": "reviews coverage",
+      "description": "Show every review that hasn't been responded to, by property and date — the back-office task always behind schedule.",
+      "rationale": "Local aggregation of reviews ∩ responses across properties; the API ships raw per-property review lists.",
+      "example": "hospitable-pp-cli reviews coverage --since 2026-01-01 --agent",
+      "why_it_matters": "Review response rate is an Airbnb superhost ranking factor; this surfaces the gap directly.",
+      "group": "Agent-native plumbing"
+    },
+    {
+      "name": "Reservation funnel",
+      "command": "reservations funnel",
+      "description": "Bucket bookings, check-ins, and cancellations by day/week/month to see lead-time and cancellation trends.",
+      "rationale": "Local time-bucketed aggregation across reservation states; the API ships raw lists, no funnel endpoint.",
+      "example": "hospitable-pp-cli reservations funnel --window 90d --agent",
+      "why_it_matters": "Forecasting and cancellation-rate watchpoints in one command.",
+      "group": "Agent-native plumbing"
+    }
+  ],
+  "novel_features_built": [
+    {
+      "name": "Cross-property revenue rollup",
+      "command": "revenue rollup",
+      "description": "See monthly revenue across every property in one table without per-listing export and spreadsheet stitching.",
+      "rationale": "Requires local join of reservations + financials across all properties with currency normalization; the API paginates per-listing only.",
+      "example": "hospitable-pp-cli revenue rollup --by month --year 2026 --agent",
+      "why_it_matters": "Ops needs cross-listing revenue answers Hospitable's UI doesn't surface; agents reach for this instead of writing custom sync scripts.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Message full-text search",
+      "command": "messages search",
+      "description": "Search every guest message across every reservation in one query — find complaints, refund requests, or topic threads instantly.",
+      "rationale": "The API only allows per-reservation message reads; local SQLite FTS enables global search the UI cannot.",
+      "example": "hospitable-pp-cli messages search 'broken AC' --since 2026-01-01 --agent",
+      "why_it_matters": "When an ops manager needs to find every conversation about a topic across a year of bookings, this is the only way without exporting to spreadsheets.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Gap-night finder",
+      "command": "calendar gaps",
+      "description": "Find unbooked nights sandwiched between reservations — the discount-or-lose-it gaps every short-term rental ops team chases.",
+      "rationale": "Requires local calendar + reservation join with date-arithmetic the API doesn't expose.",
+      "example": "hospitable-pp-cli calendar gaps --property \u003cuuid\u003e --min-nights 2 --max-nights 5 --agent",
+      "why_it_matters": "Direct revenue lever — agents can act on gaps with promo rules.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Rate drift detector",
+      "command": "calendar drift",
+      "description": "Show how nightly rates have changed over a window for a property — catches accidental edits and dynamic pricing surprises.",
+      "rationale": "Requires historical calendar snapshots in the local store; the API only returns current state.",
+      "example": "hospitable-pp-cli calendar drift --property \u003cuuid\u003e --window 30d --agent",
+      "why_it_matters": "Confirms whether a price-management script (PriceLabs, Beyond, Wheelhouse) behaved as expected.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Channel performance comparison",
+      "command": "channels compare",
+      "description": "Compare Airbnb vs Vrbo vs Booking.com vs Direct on bookings, revenue, and ADR — across all listings in one view.",
+      "rationale": "Aggregates reservations by channel across every property; no single Hospitable endpoint produces this.",
+      "example": "hospitable-pp-cli channels compare --year 2026 --agent",
+      "why_it_matters": "Channel mix is a top business question for STR operators; agents can produce the answer directly.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Stale unanswered guest message alert",
+      "command": "messages stale",
+      "description": "Surface every reservation where the last guest message went unanswered for more than N hours — across all properties.",
+      "rationale": "Requires cross-reservation scan with lastInbound timestamp; the API has no such filter.",
+      "example": "hospitable-pp-cli messages stale --hours 6 --agent",
+      "why_it_matters": "Guest-comms SLA enforcement; agents can route stale threads to on-call.",
+      "group": "Agent-native plumbing"
+    },
+    {
+      "name": "Review response coverage",
+      "command": "reviews coverage",
+      "description": "Show every review that hasn't been responded to, by property and date — the back-office task always behind schedule.",
+      "rationale": "Local aggregation of reviews ∩ responses across properties; the API ships raw per-property review lists.",
+      "example": "hospitable-pp-cli reviews coverage --since 2026-01-01 --agent",
+      "why_it_matters": "Review response rate is an Airbnb superhost ranking factor; this surfaces the gap directly.",
+      "group": "Agent-native plumbing"
+    },
+    {
+      "name": "Reservation funnel",
+      "command": "reservations funnel",
+      "description": "Bucket bookings, check-ins, and cancellations by day/week/month to see lead-time and cancellation trends.",
+      "rationale": "Local time-bucketed aggregation across reservation states; the API ships raw lists, no funnel endpoint.",
+      "example": "hospitable-pp-cli reservations funnel --window 90d --agent",
+      "why_it_matters": "Forecasting and cancellation-rate watchpoints in one command.",
+      "group": "Agent-native plumbing"
+    }
+  ],
+  "narrative": {
+    "display_name": "Hospitable",
+    "headline": "Every Hospitable feature, plus a local SQLite of every reservation, message, and calendar day no other Hospitable tool has.",
+    "value_prop": "Drives the full Hospitable Public API v2 surface (properties, listings, reservations, messages, calendar, reviews, financials) with offline aggregation across every listing. Where Hospitable's MCP and SDKs read one entity at a time, this CLI syncs everything locally so agents can run revenue rollups, gap-night searches, channel comparisons, and message FTS that the API alone can't answer.",
+    "auth_narrative": "Hospitable uses Personal Access Tokens (`HOSPITABLE_TOKEN`) or OAuth2 client credentials. Run `hospitable-pp-cli auth set-token \u003cpat\u003e` once and the doctor surface will warn you when the PAT approaches its 1-year expiry.",
+    "quickstart": [
+      {
+        "command": "hospitable-pp-cli auth set-token \"$HOSPITABLE_TOKEN\"",
+        "comment": "Store your PAT in the local config so every command authenticates"
+      },
+      {
+        "command": "hospitable-pp-cli doctor",
+        "comment": "Verify auth and reach the v2 endpoint before doing anything else"
+      },
+      {
+        "command": "hospitable-pp-cli sync --full",
+        "comment": "Pull reservations, messages, calendar, and reviews into the local store for offline aggregation"
+      },
+      {
+        "command": "hospitable-pp-cli revenue rollup --by month --year 2026 --agent",
+        "comment": "Cross-listing monthly revenue table — the headline novel command"
+      },
+      {
+        "command": "hospitable-pp-cli messages search 'refund' --since 2026-01-01 --agent --select reservation_uuid,timestamp,body",
+        "comment": "Full-text search across every guest message"
+      }
+    ],
+    "troubleshoots": [
+      {
+        "symptom": "`401 Unauthorized` from every command",
+        "fix": "Run `hospitable-pp-cli auth set-token \u003cpat\u003e` with a fresh PAT from my.hospitable.com → Apps → API access"
+      },
+      {
+        "symptom": "`include=property` returns no nested property data",
+        "fix": "Use the documented plural form: `--include properties` — this CLI normalizes it but raw requests must use the plural form"
+      },
+      {
+        "symptom": "`Calendar update rate-limited (429)`",
+        "fix": "Hospitable's calendar endpoint caps at 1000 req/min; rerun with `--throttle 10` or batch via `--stdin` to spread writes"
+      },
+      {
+        "symptom": "`Public API access denied` for your account",
+        "fix": "Essentials-plan accounts are locked out of the API; upgrade in my.hospitable.com or contact Hospitable support"
+      }
+    ],
+    "when_to_use": "Reach for this CLI when an agent needs cross-listing answers Hospitable's UI doesn't expose: monthly revenue rollups, unanswered guest messages across all properties, gap-night discount candidates, rate drift detection, channel mix comparisons. The local SQLite store survives across runs so repeat queries are instant.",
+    "recipes": [
+      {
+        "title": "Find every unanswered guest message older than 6 hours",
+        "command": "hospitable-pp-cli messages stale --hours 6 --agent --select reservation_uuid,property_name,last_inbound,body",
+        "explanation": "Surfaces the SLA-violating threads for triage; pair with `--json | jq` to route to Slack."
+      },
+      {
+        "title": "Search every guest message for a topic across the year",
+        "command": "hospitable-pp-cli messages search 'broken AC' --since 2026-01-01 --agent --select reservation_uuid,timestamp,channel,body",
+        "explanation": "Cross-reservation FTS over the local store; impossible against the API directly. Uses `--select` to keep the payload tight."
+      },
+      {
+        "title": "Spot gap nights to discount this week",
+        "command": "hospitable-pp-cli calendar gaps --min-nights 2 --max-nights 5 --within 14d --agent",
+        "explanation": "Joins calendar + reservations to find unbooked sandwiches; agents can act on these with promo updates."
+      },
+      {
+        "title": "Compare channel performance year-over-year",
+        "command": "hospitable-pp-cli channels compare --year 2026 --compare-to 2025 --agent",
+        "explanation": "Channel mix is a top STR business question; this answers it in one shot."
+      }
+    ],
+    "trigger_phrases": [
+      "list my hospitable reservations",
+      "find guest messages about \u003ctopic\u003e",
+      "show revenue across my hospitable properties",
+      "which hospitable reviews haven't been responded to",
+      "use hospitable",
+      "run hospitable"
+    ]
+  }
+}

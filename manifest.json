@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "hospitable-pp-mcp",
+  "display_name": "Hospitable",
+  "version": "0.0.0",
+  "description": "Every Hospitable feature, plus a local SQLite of every reservation, message, and calendar day no other Hospitable tool has.",
+  "author": {
+    "name": "CLI Printing Press"
+  },
+  "license": "Apache-2.0",
+  "server": {
+    "type": "binary",
+    "entry_point": "bin/hospitable-pp-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/bin/hospitable-pp-mcp",
+      "args": [],
+      "env": {
+        "HOSPITABLE_BEARER_AUTHORIZATION": "${user_config.hospitable_bearer_authorization}"
+      }
+    }
+  },
+  "user_config": {
+    "hospitable_bearer_authorization": {
+      "type": "string",
+      "title": "HOSPITABLE_BEARER_AUTHORIZATION",
+      "description": "Sets HOSPITABLE_BEARER_AUTHORIZATION for the Hospitable MCP server.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": [
+      "darwin",
+      "linux",
+      "win32"
+    ]
+  }
+}

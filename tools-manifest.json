@@ -1,0 +1,375 @@
+{
+  "api_name": "hospitable",
+  "base_url": "https://public.api.hospitable.com/v2",
+  "description": "Every Hospitable feature, plus a local SQLite of every reservation, message, and calendar day no other Hospitable tool has.",
+  "mcp_ready": "full",
+  "http_transport": "standard",
+  "auth": {
+    "type": "bearer_token",
+    "header": "Authorization",
+    "env_vars": [
+      "HOSPITABLE_BEARER_AUTHORIZATION"
+    ],
+    "env_var_specs": [
+      {
+        "name": "HOSPITABLE_BEARER_AUTHORIZATION",
+        "kind": "per_call",
+        "required": true,
+        "sensitive": true,
+        "inferred": true
+      }
+    ]
+  },
+  "required_headers": [],
+  "tools": [
+    {
+      "name": "properties_get",
+      "description": "Retrieve a specific property by its ID. **Available includes:** - user - listings (required: `listing:read` scope) - details - bookings.",
+      "method": "GET",
+      "path": "/properties/{uuid}",
+      "params": [
+        {
+          "name": "uuid",
+          "type": "string",
+          "location": "path",
+          "description": "The UUID of the property to retrieve",
+          "required": true
+        },
+        {
+          "name": "include",
+          "type": "string",
+          "location": "query",
+          "description": "What relationships should be included in the response"
+        }
+      ]
+    },
+    {
+      "name": "properties_list",
+      "description": "Retrieve a list of properties associated with your account. **Available includes:** - user - listings (required: `listing:read` scope) - details - bookings.",
+      "method": "GET",
+      "path": "/properties",
+      "params": [
+        {
+          "name": "include",
+          "type": "string",
+          "location": "query",
+          "description": "What relationships should be included in the response"
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "The page of results to return"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "The number of results to include per page"
+        }
+      ]
+    },
+    {
+      "name": "properties_list-search",
+      "description": "Search for properties with availability and pricing for specific dates. This endpoint allows you to search up to **3 years** in the future and for a max period of **90 days**. **Available includes:** - listings (required: `listing:read` scope) - details Requires the customer to have a Self-hosted site created in Direct, with the properties scoped.",
+      "method": "GET",
+      "path": "/properties/search",
+      "params": [
+        {
+          "name": "include",
+          "type": "string",
+          "location": "query",
+          "description": "What relationships should be included in the response"
+        },
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "query",
+          "description": "Start date",
+          "required": true
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "query",
+          "description": "End date",
+          "required": true
+        },
+        {
+          "name": "adults",
+          "type": "int",
+          "location": "query",
+          "description": "Adults",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "int",
+          "location": "query",
+          "description": "Children"
+        },
+        {
+          "name": "infants",
+          "type": "int",
+          "location": "query",
+          "description": "Infants"
+        },
+        {
+          "name": "pets",
+          "type": "int",
+          "location": "query",
+          "description": "Pets"
+        },
+        {
+          "name": "location",
+          "type": "object",
+          "location": "query",
+          "description": "Location"
+        }
+      ]
+    },
+    {
+      "name": "properties_calendar_get",
+      "description": "Retrieve calendar data including availability and pricing. **Required scopes:** - `property:read` - `calendar:read`. Required: uuid. Optional: start_date, end_date. Returns the CalendarGetResponse.",
+      "method": "GET",
+      "path": "/properties/{uuid}/calendar",
+      "params": [
+        {
+          "name": "uuid",
+          "type": "string",
+          "location": "path",
+          "description": "The UUID of the property",
+          "required": true
+        },
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "query",
+          "description": "End date"
+        }
+      ]
+    },
+    {
+      "name": "properties_calendar_update",
+      "description": "Update pricing and availability for specific dates. Allows updating a property's calendar data for up to 1,095 days (3 years) into the future. **Required scopes:** - `property:read` - `calendar:write` **Rate limit**: 1000 requests per minute for the calendar endpoint. Required: uuid. Optional: dates. Returns the updated CalendarUpdateResponse.",
+      "method": "PUT",
+      "path": "/properties/{uuid}/calendar",
+      "params": [
+        {
+          "name": "uuid",
+          "type": "string",
+          "location": "path",
+          "description": "The UUID of the property to update",
+          "required": true
+        },
+        {
+          "name": "dates",
+          "type": "array",
+          "location": "body",
+          "description": "Dates"
+        }
+      ]
+    },
+    {
+      "name": "properties_reviews_get",
+      "description": "Returns a paginated list of reviews that guests have left for a specific property. Currently, we source review data from Airbnb and our own direct bookings. **Required scopes:** - reviews:read **Available includes:** - guest - reservations. Required: uuid. Optional: page (default: 1), per_page (default: 10), include.",
+      "method": "GET",
+      "path": "/properties/{uuid}/reviews",
+      "params": [
+        {
+          "name": "uuid",
+          "type": "string",
+          "location": "path",
+          "description": "UUID of the property",
+          "required": true
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number of results"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of results per page"
+        },
+        {
+          "name": "include",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated values, any of"
+        }
+      ]
+    },
+    {
+      "name": "reservations_get",
+      "description": "Retrieve a specific reservation by its ID. **Available includes:** - guest - user - financials (required: `financials:read` scope) - financialsV2 (required: `financials:read` scope) - listings (required: `listing:read` scope) - properties (required: `property:read` scope).",
+      "method": "GET",
+      "path": "/reservations/{uuid}",
+      "params": [
+        {
+          "name": "uuid",
+          "type": "string",
+          "location": "path",
+          "description": "The UUID of the reservation to retrieve",
+          "required": true
+        },
+        {
+          "name": "include",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated values, any of"
+        }
+      ]
+    },
+    {
+      "name": "reservations_list",
+      "description": "Retrieve a list of reservations. **Available includes:** - guest - user - financials (required: `financials:read` scope) - listings (required: `listing:read` scope) - properties (required: `property:read` scope) - review (required: `reviews:read` scope) We will default to reservations with check-in dates in the next 2 weeks if at least one of these query parameters are not provided: - `start_date` - `end_date` - `date_query`.",
+      "method": "GET",
+      "path": "/reservations",
+      "params": [
+        {
+          "name": "properties[]",
+          "type": "array",
+          "location": "query",
+          "description": "Array of property UUIDs to query for",
+          "required": true
+        },
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "query",
+          "description": "Find reservations with check-in/check-out dates after this day"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "query",
+          "description": "Find reservations with check-in/check-out dates before this day"
+        },
+        {
+          "name": "include",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated values, any of"
+        },
+        {
+          "name": "date_query",
+          "type": "string",
+          "location": "query",
+          "description": "Configure whether to use your date values to search by 'checkin' or 'checkout'"
+        },
+        {
+          "name": "platform_id",
+          "type": "string",
+          "location": "query",
+          "description": "Find reservations with a reservation code that exactly matches the one given"
+        },
+        {
+          "name": "conversation_id",
+          "type": "string",
+          "location": "query",
+          "description": "Find reservations with a conversation id that exactly matches the one given"
+        },
+        {
+          "name": "last_message_at",
+          "type": "string",
+          "location": "query",
+          "description": "Find reservations where the last message is after the specified datetime"
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "The page number you would like to retrieve"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "The number of results to include per page"
+        }
+      ]
+    },
+    {
+      "name": "reservations_messages_create",
+      "description": "Send a message to the guest for a specific reservation. **Required scopes:** - message:write Please write to team-platform@hospitable.com in order to get this scope added to your token. **Rate Limits:** - Only 2 messages per minute can be sent to a single reservation - Only 50 messages can be sent every 5 minutes. Required: uuid, body. Optional: images. Returns the new MessagesCreateResponse.",
+      "method": "POST",
+      "path": "/reservations/{uuid}/messages",
+      "params": [
+        {
+          "name": "uuid",
+          "type": "string",
+          "location": "path",
+          "description": "The UUID of the reservation",
+          "required": true
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "location": "body",
+          "description": "Text body of the message to send. Note: - HTML is not supported. - `/n` is parsed for line breaks.",
+          "required": true
+        },
+        {
+          "name": "images",
+          "type": "string_csv_array",
+          "location": "body",
+          "description": "The URL location of any images to attach to the message. - Maximum of 3 images. - The maximum filesize is 5MB."
+        }
+      ]
+    },
+    {
+      "name": "reservations_messages_get",
+      "description": "Retrieve messages for a specific reservation. **Required scopes:** - message:read. Required: uuid. Returns array of Message.",
+      "method": "GET",
+      "path": "/reservations/{uuid}/messages",
+      "params": [
+        {
+          "name": "uuid",
+          "type": "string",
+          "location": "path",
+          "description": "The UUID of the reservation",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reviews_respond_create",
+      "description": "Response to a review received for a reservation. **Required scopes:** - reviews:write. Required: uuid, response. Returns the new RespondCreateResponse.",
+      "method": "POST",
+      "path": "/reviews/{uuid}/respond",
+      "params": [
+        {
+          "name": "uuid",
+          "type": "string",
+          "location": "path",
+          "description": "The UUID of the review",
+          "required": true
+        },
+        {
+          "name": "response",
+          "type": "string",
+          "location": "body",
+          "description": "The response text to the review",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "user_list",
+      "description": "Retrieve information about the authenticated user and their billing details. Returns the UserListResponse.",
+      "method": "GET",
+      "path": "/user",
+      "params": []
+    }
+  ]
+}
